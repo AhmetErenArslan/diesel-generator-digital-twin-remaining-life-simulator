@@ -2,6 +2,8 @@ import numpy as np
 import pandas as pd
 import random
 from datetime import datetime, timedelta
+import time
+import os
 
 
 class SensorSimulator:
@@ -9,7 +11,6 @@ class SensorSimulator:
     def __init__(self):
         self.time = datetime.now()
 
-        # Initial sensor values
         self.coolant_temp = 85
         self.oil_pressure = 3.8
         self.vibration = 0.2
@@ -26,7 +27,6 @@ class SensorSimulator:
         return value + np.random.normal(0, sigma)
 
     def simulate_degradation(self):
-        # gradual degradation
         self.oil_pressure -= 0.0005
         self.insulation_resistance -= 0.01
         self.vibration += 0.0002
@@ -34,7 +34,7 @@ class SensorSimulator:
         self.winding_temp += 0.001
 
     def random_fault(self):
-        if random.random() < 0.01:
+        if random.random() < 0.02:
             self.vibration += random.uniform(0.2, 0.5)
 
     def generate_step(self):
@@ -67,14 +67,21 @@ if __name__ == "__main__":
 
     simulator = SensorSimulator()
 
-    data = []
+    file_exists = os.path.exists("sensor_data.csv")
 
-    for _ in range(500):
+    while True:
         step = simulator.generate_step()
-        data.append(step)
+        df = pd.DataFrame([step])
 
-    df = pd.DataFrame(data)
+        df.to_csv(
+            "sensor_data.csv",
+            mode="a",
+            header=not file_exists,
+            index=False
+        )
 
-    print(df.head())
+        file_exists = True
 
-    df.to_csv("sensor_data.csv", index=False)
+        print("New data appended...")
+
+        time.sleep(1)
