@@ -1,0 +1,23 @@
+{
+  "rows_total": 1272,
+  "rows_running": 1115,
+  "input_files": [
+    "data/raw/20251017.CSV"
+  ],
+  "nominal_frequency_hz": 51.5,
+  "nominal_phase_voltage_v": 229.33333333333334,
+  "nominal_battery_v": 28.0,
+  "coolant_center_c": 83.0,
+  "mean_generator_soh_running": 0.9903410565762155,
+  "min_generator_soh_running": 0.5524942660550458,
+  "anomaly_count": 5,
+  "critical_anomaly_count": 3,
+  "rul": {
+    "rul_steps": 5132,
+    "rul_hours": 8.553333333333333,
+    "slope_per_step": -6.967213114754379e-05,
+    "current_soh": 0.9574999999999999,
+    "message": "Trend-based RUL estimate"
+  },
+  "note": "RUL is trend-based because the real datalog is not a complete run-to-failure dataset."
+}

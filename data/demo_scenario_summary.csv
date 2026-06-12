@@ -1,0 +1,9 @@
+file,rows_running,min_soh,mean_soh,anomalies,critical,rul_hours,rul_msg
+DEMO_00_start_stop_transient.CSV,931,0.37,0.942,200,68,,No meaningful decreasing SoH trend detected; RUL is not finite in this window
+DEMO_01_healthy_stable.CSV,1120,0.997,1.0,0,0,,No meaningful decreasing SoH trend detected; RUL is not finite in this window
+DEMO_02_low_oil_pressure_failure.CSV,1120,0.828,0.972,270,80,0.8333333333333334,Trend-based RUL estimate
+DEMO_03_high_coolant_temperature.CSV,1120,0.894,0.986,293,210,1.4516666666666667,Trend-based RUL estimate
+DEMO_04_voltage_frequency_instability.CSV,1120,0.575,0.9,360,135,0.0,Already below failure threshold
+DEMO_05_phase_voltage_imbalance.CSV,1120,0.841,0.952,418,337,3.79,Trend-based RUL estimate
+DEMO_06_multiple_critical_faults.CSV,1120,0.171,0.804,433,370,0.0,Already below failure threshold
+DEMO_07_low_battery_fault.CSV,1120,0.934,0.989,126,0,2.9516666666666667,Trend-based RUL estimate
